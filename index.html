@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayen PRO - Produser Musik</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0f0f1a;
+    color:white;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* ===== Background Lighting Modern ===== */
+.bg{
+    position:fixed;
+    width:700px;
+    height:700px;
+    border-radius:50%;
+    filter:blur(180px);
+    opacity:0.4;
+    z-index:-1;
+    animation:move 12s infinite alternate ease-in-out;
+}
+
+.bg.one{
+    background:#00ffff;
+    top:-250px;
+    left:-250px;
+}
+
+.bg.two{
+    background:#ff00ff;
+    bottom:-250px;
+    right:-250px;
+    animation-delay:6s;
+}
+
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(200px,150px);}
+}
+
+/* ===== Header ===== */
+header{
+    text-align:center;
+    padding:80px 20px 40px;
+}
+
+header h1{
+    font-size:50px;
+    background:linear-gradient(45deg,cyan,magenta);
+    -webkit-background-clip:text;
+    color:transparent;
+    font-weight:bold;
+}
+
+header p{
+    color:#aaa;
+    margin-top:10px;
+}
+
+/* ===== Card Section ===== */
+.card{
+    width:90%;
+    max-width:700px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(0,255,255,0.2);
+    text-align:center;
+}
+
+/* ===== Buttons ===== */
+.btn{
+    margin:10px;
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    transition:0.3s;
+}
+
+.cicil{
+    background:linear-gradient(45deg,#ff8a00,#e52e71);
+}
+
+.lunas{
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+}
+
+.more{
+    background:linear-gradient(45deg,#555,#888);
+    padding:8px 18px;
+    font-size:13px;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px white;
+}
+
+/* ===== Detail Section ===== */
+.detail{
+    width:90%;
+    max-width:700px;
+    margin:60px auto;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(255,0,255,0.2);
+}
+
+.detail h2{
+    margin-bottom:15px;
+    color:#00ffff;
+}
+
+.detail p{
+    margin:8px 0;
+    color:#ddd;
+    text-align:left;
+}
+
+/* ===== Watermark ===== */
+.watermark{
+    position:fixed;
+    bottom:5px;
+    left:10px;
+    font-size:12px;
+    color:#aaa;
+    animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg one"></div>
+<div class="bg two"></div>
+
+<header>
+    <h1>Jayen PRO</h1>
+    <p>Produser Musik Profesional - Menerima Semua Jenis Musik</p>
+</header>
+
+<div class="card">
+    <h2>Order Musik Sesuai Selera Anda</h2>
+    <p>Pop, Rap, HipHop, EDM, Dangdut, Remix, dan lainnya.</p>
+
+    <button class="btn cicil" onclick="bayarCicil()">Butuh nanti</button>
+    <button class="btn lunas" onclick="bayarLunas()">Butuh sekarang</button>
+    <br>
+    <button class="btn more" onclick="scrollDetail()">Baca Selengkapnya</button>
+</div>
+
+<!-- Detail Section -->
+<div class="detail" id="detailSection">
+    <h2>Detail Layanan Jayen PRO</h2>
+    <p>✔ Bisa menggunakan vocal dari customer sendiri.</p>
+    <p>✔ Bisa menggunakan vocal dari tim kami sesuai karakter lagu.</p>
+    <p>✔ Lirik bisa dibuat oleh customer.</p>
+    <p>✔ Lirik bisa dibuat oleh tim kami secara profesional.</p>
+    <p>✔ Bisa kolaborasi penulisan lirik bersama.</p>
+    <p>✔ Aransemen dibuat sesuai konsep & selera klien.</p>
+    <p>✔ Mixing & mastering profesional siap rilis ke Spotify, YouTube, dll.</p>
+    <p><strong>Tentang Produser Musik:</strong><br>
+    Produser musik mengatur seluruh proses produksi lagu dari konsep, aransemen,
+    rekaman, hingga hasil akhir. Jayen PRO membantu mengubah ide Anda menjadi karya profesional siap rilis.</p>
+</div>
+
+<div class="watermark">ig : cul_sajah</div>
+
+<script>
+function bayarCicil(){
+    let pesan = "Halo Jayen PRO, saya ingin order musik (Proses 5-7 hari).%0A%0ANama:%0AJenis Musik:%0AKonsep:%0ABudget:";
+    window.open("https://wa.me/6285738576985?text=" + pesan);
+}
+
+function bayarLunas(){
+    let pesan = "Halo Jayen PRO, saya ingin order musik VIP (Proses 3-4 hari).%0A%0ANama:%0AJenis Musik:%0AKonsep:%0ABudget:";
+    window.open("https://wa.me/6285738576985?text=" + pesan);
+}
+
+function scrollDetail(){
+    document.getElementById("detailSection").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
